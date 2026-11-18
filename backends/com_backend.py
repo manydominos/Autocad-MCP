@@ -24,7 +24,7 @@ import config
 from engineering.measure import is_self_intersecting, polygon_area_perimeter
 from security import sanitize_macro_argument, sanitize_symbol_name, validate_path
 
-from . import ocs
+from . import ocs, win_dialogs
 from .base import (
     AutoCADBackend,
     BlockInfo,
@@ -107,6 +107,34 @@ def _wait_out_rejected_call(read: Callable[[], Any], *, budget_s: float, first_p
                 raise
             time.sleep(pause)
             pause = min(pause * 2, 1.0)
+
+
+def _retry_rejected_read(read: Callable[[], Any], *, budget_s: float, first_pause_s: float):
+    """``_wait_out_rejected_call`` that also waits out the *disguised* rejection.
+
+    pywin32's dynamic dispatch resolves a name with ``GetIDsOfNames`` on first
+    use; when AutoCAD's message filter rejects that call the ``com_error`` is
+    swallowed and re-raised as ``AttributeError('Open.Name')`` /
+    ``AttributeError('<unknown>.Count')`` (``win32com/client/dynamic.py``), which
+    ``_wait_out_rejected_call`` does not recognise. Measured on the AutoCAD 2021
+    VM (2026-11-06: ``drawing_open`` failed with ``Open.Name`` although the
+    drawing opened). Only for reads of members that certainly exist (Name,
+    FullName): a genuine AttributeError is re-raised once the budget is spent.
+    """
+    deadline = time.monotonic() + budget_s
+    pause = first_pause_s
+    while True:
+        try:
+            return read()
+        except AttributeError:
+            if time.monotonic() + pause > deadline:
+                raise
+        except _COM_ERROR as exc:
+            hr = exc.args[0] if exc.args else 0
+            if hr != _RPC_E_CALL_REJECTED or time.monotonic() + pause > deadline:
+                raise
+        time.sleep(pause)
+        pause = min(pause * 2, 1.0)
 
 
 try:
@@ -1813,6 +1841,30 @@ class ComBackend(AutoCADBackend):
         _ = app.Version  # raises if disconnected
 
     async def _run(self, func, *args, **kwargs):
+        """Run a callable in the COM executor thread, with ``COM_CALL_TIMEOUT``.
+
+        :meth:`_run_timed` with the per-call setting; every tool but
+        ``drawing_open`` goes through here.
+        """
+        return await self._run_timed(
+            config.settings.com_call_timeout, "COM_CALL_TIMEOUT", func, *args, **kwargs
+        )
+
+    async def _modal_dialogs(self) -> list[dict]:
+        """AutoCAD's modal dialogs through Win32 - never through the COM thread.
+
+        ``[]`` when Win32 is unavailable or the check itself fails: the check
+        only adds information, it must never be the reason a call fails.
+        """
+        if not win_dialogs.available():
+            return []
+        try:
+            return await asyncio.wait_for(asyncio.to_thread(win_dialogs.modal_dialogs), timeout=20)
+        except Exception as exc:
+            log.debug("modal dialog check failed: %s", exc)
+            return []
+
+    async def _run_timed(self, timeout, timeout_setting, func, *args, **kwargs):
         """Run a callable in the COM executor thread, with a hard timeout.
 
         Without the timeout, an unresponsive AutoCAD (modal dialog, long Regen,
@@ -1837,7 +1889,6 @@ class ComBackend(AutoCADBackend):
         if self._executor is None:
             raise RuntimeError("ComBackend not connected. Call connect() first.")
         loop = asyncio.get_running_loop()
-        timeout = config.settings.com_call_timeout
         future = loop.run_in_executor(self._executor, lambda: func(*args, **kwargs))
         try:
             if timeout > 0:
@@ -1876,7 +1927,7 @@ class ComBackend(AutoCADBackend):
                 "AutoCAD after this error - the worker is blocked inside an "
                 "uncancellable COM call, not stopped - so verify the drawing before "
                 "retrying: a retry can double-apply the operation. Increase "
-                "COM_CALL_TIMEOUT if a long operation is expected."
+                f"{timeout_setting} if a long operation is expected."
             ) from e
         except _COM_ERROR as e:
             hr = e.args[0] if e.args else 0
@@ -1972,13 +2023,52 @@ class ComBackend(AutoCADBackend):
         return result
 
     async def drawing_open(self, path: str) -> dict:
+        """``Documents.Open`` guarded against AutoCAD's modal dialogs (v4, agent mcp).
+
+        P2026-015 (2026-11-07): opening a DXF from Z: never returned - the COM
+        thread stayed inside ``Documents.Open`` past ``COM_CALL_TIMEOUT`` (15 s)
+        and AutoCAD rejected every later call for more than ten minutes, the
+        signature of a modal dialog nobody could see. So:
+
+        * a dialog already open is reported by title and text and ``Open`` is
+          not attempted (it would only queue behind the dialog);
+        * ``Open`` has its own ``OPEN_CALL_TIMEOUT`` (default 120 s);
+        * on a timeout the error names the dialog(s) AutoCAD shows now;
+        * reading ``Name``/``FullName`` right after ``Open`` waits out the
+          rejection pywin32 disguises as ``AttributeError('Open.Name')``.
+        """
+        blocking = await self._modal_dialogs()
+        if blocking:
+            raise RuntimeError(
+                "AutoCAD is showing a modal dialog, so drawing_open was not attempted: "
+                f"{win_dialogs.summarize(blocking)}. Read it with system_dialog_list and "
+                "close it with system_dialog_close (cancel/esc/close) or in AutoCAD, then retry."
+            )
+
         def _sync():
             app = _acad_app()
             doc = app.Documents.Open(path)
-            name, full_name = self._wait_out_rejected_call(lambda: (doc.Name, doc.FullName))
+            name, full_name = _retry_rejected_read(
+                lambda: (str(doc.Name), str(doc.FullName)),
+                budget_s=self._REJECTED_RETRY_BUDGET_S,
+                first_pause_s=self._REJECTED_RETRY_FIRST_PAUSE_S,
+            )
             return {"ok": True, "name": name, "path": full_name}
 
-        result = await self._run(_sync)
+        try:
+            result = await self._run_timed(
+                config.settings.open_call_timeout, "OPEN_CALL_TIMEOUT", _sync
+            )
+        except RuntimeError as exc:
+            if not str(exc).startswith("AutoCAD did not respond"):
+                raise
+            dialogs = await self._modal_dialogs()
+            if not dialogs:
+                raise
+            raise RuntimeError(
+                f"{exc} AutoCAD now shows: {win_dialogs.summarize(dialogs)}. Read it with "
+                "system_dialog_list; close it with system_dialog_close (cancel/esc/close)."
+            ) from exc
         await self._ensure_document_state()
         return result
 

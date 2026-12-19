@@ -842,17 +842,17 @@
   },
   "idle": [
     {
-      "advertised_tools": 253,
+      "advertised_tools": 263,
       "basis": "prompt_payload",
-      "bytes_utf8": 248085,
-      "chars": 247787,
+      "bytes_utf8": 259460,
+      "chars": 259162,
       "cost": {
-        "cached_input_tokens_per_request": 5913.8,
-        "session_cached": 245422.7,
+        "cached_input_tokens_per_request": 6185.3,
+        "session_cached": 256690.0,
         "session_saving_ratio": 0.862,
-        "session_uncached": 1774140,
+        "session_uncached": 1855590,
         "turns": 30,
-        "uncached_input_tokens_per_request": 59138,
+        "uncached_input_tokens_per_request": 61853,
         "unit": "input tokens (cached figures are price-equivalent: read at 0.1x, write at 1.25x)"
       },
       "kind": "tools_list",
@@ -888,26 +888,26 @@
         },
         "note": "Minimum cacheable prefix by model tier. A prefix below the minimum does not cache and reports no error, so its cached column is unreachable in practice."
       },
-      "prompt_chars": 247787,
+      "prompt_chars": 259162,
       "tokens": {
         "chars_per_token": 4.19,
         "confidence": "carried-over-measurement",
         "estimated": true,
         "format": "json_schema",
         "method": "ratio/v1",
-        "value": 59138
+        "value": 61853
       },
       "variant": "default",
       "wire": {
-        "bytes_utf8": 328759,
-        "chars": 328460,
+        "bytes_utf8": 343100,
+        "chars": 342801,
         "cost": {
-          "cached_input_tokens_per_request": 7839.1,
-          "session_cached": 325322.7,
+          "cached_input_tokens_per_request": 8181.4,
+          "session_cached": 339528.1,
           "session_saving_ratio": 0.862,
-          "session_uncached": 2351730,
+          "session_uncached": 2454420,
           "turns": 30,
-          "uncached_input_tokens_per_request": 78391,
+          "uncached_input_tokens_per_request": 81814,
           "unit": "input tokens (cached figures are price-equivalent: read at 0.1x, write at 1.25x)"
         },
         "tokens": {
@@ -916,23 +916,23 @@
           "estimated": true,
           "format": "json_schema",
           "method": "ratio/v1",
-          "value": 78391
+          "value": 81814
         }
       },
-      "wire_chars": 328460
+      "wire_chars": 342801
     },
     {
       "advertised_tools": 68,
       "basis": "prompt_payload",
-      "bytes_utf8": 67850,
-      "chars": 67803,
+      "bytes_utf8": 68659,
+      "chars": 68612,
       "cost": {
-        "cached_input_tokens_per_request": 1618.2,
-        "session_cached": 67155.3,
+        "cached_input_tokens_per_request": 1637.5,
+        "session_cached": 67956.2,
         "session_saving_ratio": 0.862,
-        "session_uncached": 485460,
+        "session_uncached": 491250,
         "turns": 30,
-        "uncached_input_tokens_per_request": 16182,
+        "uncached_input_tokens_per_request": 16375,
         "unit": "input tokens (cached figures are price-equivalent: read at 0.1x, write at 1.25x)"
       },
       "kind": "tools_list",
@@ -968,26 +968,26 @@
         },
         "note": "Minimum cacheable prefix by model tier. A prefix below the minimum does not cache and reports no error, so its cached column is unreachable in practice."
       },
-      "prompt_chars": 67803,
+      "prompt_chars": 68612,
       "tokens": {
         "chars_per_token": 4.19,
         "confidence": "carried-over-measurement",
         "estimated": true,
         "format": "json_schema",
         "method": "ratio/v1",
-        "value": 16182
+        "value": 16375
       },
       "variant": "lean",
       "wire": {
-        "bytes_utf8": 88828,
-        "chars": 88780,
+        "bytes_utf8": 89637,
+        "chars": 89589,
         "cost": {
-          "cached_input_tokens_per_request": 2118.9,
-          "session_cached": 87934.4,
+          "cached_input_tokens_per_request": 2138.2,
+          "session_cached": 88735.3,
           "session_saving_ratio": 0.862,
-          "session_uncached": 635670,
+          "session_uncached": 641460,
           "turns": 30,
-          "uncached_input_tokens_per_request": 21189,
+          "uncached_input_tokens_per_request": 21382,
           "unit": "input tokens (cached figures are price-equivalent: read at 0.1x, write at 1.25x)"
         },
         "tokens": {
@@ -996,23 +996,23 @@
           "estimated": true,
           "format": "json_schema",
           "method": "ratio/v1",
-          "value": 21189
+          "value": 21382
         }
       },
-      "wire_chars": 88780
+      "wire_chars": 89589
     },
     {
-      "advertised_tools": 192,
+      "advertised_tools": 201,
       "basis": "prompt_payload",
-      "bytes_utf8": 170811,
-      "chars": 170625,
+      "bytes_utf8": 179348,
+      "chars": 179162,
       "cost": {
-        "cached_input_tokens_per_request": 4072.2,
-        "session_cached": 168996.3,
+        "cached_input_tokens_per_request": 4275.9,
+        "session_cached": 177449.9,
         "session_saving_ratio": 0.862,
-        "session_uncached": 1221660,
+        "session_uncached": 1282770,
         "turns": 30,
-        "uncached_input_tokens_per_request": 40722,
+        "uncached_input_tokens_per_request": 42759,
         "unit": "input tokens (cached figures are price-equivalent: read at 0.1x, write at 1.25x)"
       },
       "kind": "tools_list",
@@ -1048,26 +1048,26 @@
         },
         "note": "Minimum cacheable prefix by model tier. A prefix below the minimum does not cache and reports no error, so its cached column is unreachable in practice."
       },
-      "prompt_chars": 170625,
+      "prompt_chars": 179162,
       "tokens": {
         "chars_per_token": 4.19,
         "confidence": "carried-over-measurement",
         "estimated": true,
         "format": "json_schema",
         "method": "ratio/v1",
-        "value": 40722
+        "value": 42759
       },
       "variant": "packs_core",
       "wire": {
-        "bytes_utf8": 231345,
-        "chars": 231159,
+        "bytes_utf8": 242521,
+        "chars": 242335,
         "cost": {
-          "cached_input_tokens_per_request": 5516.9,
-          "session_cached": 228951.4,
+          "cached_input_tokens_per_request": 5783.7,
+          "session_cached": 240023.6,
           "session_saving_ratio": 0.862,
-          "session_uncached": 1655070,
+          "session_uncached": 1735110,
           "turns": 30,
-          "uncached_input_tokens_per_request": 55169,
+          "uncached_input_tokens_per_request": 57837,
           "unit": "input tokens (cached figures are price-equivalent: read at 0.1x, write at 1.25x)"
         },
         "tokens": {
@@ -1076,23 +1076,23 @@
           "estimated": true,
           "format": "json_schema",
           "method": "ratio/v1",
-          "value": 55169
+          "value": 57837
         }
       },
-      "wire_chars": 231159
+      "wire_chars": 242335
     },
     {
-      "advertised_tools": 207,
+      "advertised_tools": 217,
       "basis": "prompt_payload",
-      "bytes_utf8": 196162,
-      "chars": 195953,
+      "bytes_utf8": 207441,
+      "chars": 207232,
       "cost": {
-        "cached_input_tokens_per_request": 4676.7,
-        "session_cached": 194083.0,
+        "cached_input_tokens_per_request": 4945.9,
+        "session_cached": 205254.9,
         "session_saving_ratio": 0.862,
-        "session_uncached": 1403010,
+        "session_uncached": 1483770,
         "turns": 30,
-        "uncached_input_tokens_per_request": 46767,
+        "uncached_input_tokens_per_request": 49459,
         "unit": "input tokens (cached figures are price-equivalent: read at 0.1x, write at 1.25x)"
       },
       "kind": "tools_list",
@@ -1128,26 +1128,26 @@
         },
         "note": "Minimum cacheable prefix by model tier. A prefix below the minimum does not cache and reports no error, so its cached column is unreachable in practice."
       },
-      "prompt_chars": 195953,
+      "prompt_chars": 207232,
       "tokens": {
         "chars_per_token": 4.19,
         "confidence": "carried-over-measurement",
         "estimated": true,
         "format": "json_schema",
         "method": "ratio/v1",
-        "value": 46767
+        "value": 49459
       },
       "variant": "packs_core_mech",
       "wire": {
-        "bytes_utf8": 261769,
-        "chars": 261560,
+        "bytes_utf8": 276014,
+        "chars": 275805,
         "cost": {
-          "cached_input_tokens_per_request": 6242.5,
-          "session_cached": 259063.8,
+          "cached_input_tokens_per_request": 6582.5,
+          "session_cached": 273173.8,
           "session_saving_ratio": 0.862,
-          "session_uncached": 1872750,
+          "session_uncached": 1974750,
           "turns": 30,
-          "uncached_input_tokens_per_request": 62425,
+          "uncached_input_tokens_per_request": 65825,
           "unit": "input tokens (cached figures are price-equivalent: read at 0.1x, write at 1.25x)"
         },
         "tokens": {
@@ -1156,23 +1156,23 @@
           "estimated": true,
           "format": "json_schema",
           "method": "ratio/v1",
-          "value": 62425
+          "value": 65825
         }
       },
-      "wire_chars": 261560
+      "wire_chars": 275805
     },
     {
-      "advertised_tools": 204,
+      "advertised_tools": 213,
       "basis": "prompt_payload",
-      "bytes_utf8": 188333,
-      "chars": 188137,
+      "bytes_utf8": 196870,
+      "chars": 196674,
       "cost": {
-        "cached_input_tokens_per_request": 4490.1,
-        "session_cached": 186339.2,
+        "cached_input_tokens_per_request": 4693.9,
+        "session_cached": 194796.9,
         "session_saving_ratio": 0.862,
-        "session_uncached": 1347030,
+        "session_uncached": 1408170,
         "turns": 30,
-        "uncached_input_tokens_per_request": 44901,
+        "uncached_input_tokens_per_request": 46939,
         "unit": "input tokens (cached figures are price-equivalent: read at 0.1x, write at 1.25x)"
       },
       "kind": "tools_list",
@@ -1208,26 +1208,26 @@
         },
         "note": "Minimum cacheable prefix by model tier. A prefix below the minimum does not cache and reports no error, so its cached column is unreachable in practice."
       },
-      "prompt_chars": 188137,
+      "prompt_chars": 196674,
       "tokens": {
         "chars_per_token": 4.19,
         "confidence": "carried-over-measurement",
         "estimated": true,
         "format": "json_schema",
         "method": "ratio/v1",
-        "value": 44901
+        "value": 46939
       },
       "variant": "packs_core_arch",
       "wire": {
-        "bytes_utf8": 252809,
-        "chars": 252612,
+        "bytes_utf8": 263985,
+        "chars": 263788,
         "cost": {
-          "cached_input_tokens_per_request": 6028.9,
-          "session_cached": 250199.4,
+          "cached_input_tokens_per_request": 6295.7,
+          "session_cached": 261271.6,
           "session_saving_ratio": 0.862,
-          "session_uncached": 1808670,
+          "session_uncached": 1888710,
           "turns": 30,
-          "uncached_input_tokens_per_request": 60289,
+          "uncached_input_tokens_per_request": 62957,
           "unit": "input tokens (cached figures are price-equivalent: read at 0.1x, write at 1.25x)"
         },
         "tokens": {
@@ -1236,10 +1236,10 @@
           "estimated": true,
           "format": "json_schema",
           "method": "ratio/v1",
-          "value": 60289
+          "value": 62957
         }
       },
-      "wire_chars": 252612
+      "wire_chars": 263788
     },
     {
       "advertised_tools": 3,
